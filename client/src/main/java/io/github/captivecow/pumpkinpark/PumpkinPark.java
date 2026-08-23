@@ -1,11 +1,21 @@
 package io.github.captivecow.pumpkinpark;
 
-public class PumpkinPark {
-    public String getGreeting() {
-        return "Hello World!";
-    }
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.control.Label;
+import javafx.scene.layout.StackPane;
+import javafx.stage.Stage;
 
-    public static void main(String[] args) {
-        System.out.println(new PumpkinPark().getGreeting());
+public class PumpkinPark extends Application {
+
+    @Override
+    public void start(Stage stage) {
+        Label label = new Label("Hello World!");
+        StackPane root = new StackPane(label);
+        Scene scene = new Scene(root, 800, 600);
+
+        stage.setTitle("Pumpkin Park");
+        stage.setScene(scene);
+        stage.show();
     }
 }

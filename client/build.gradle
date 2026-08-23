@@ -1,9 +1,15 @@
 plugins {
     id 'application'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
 }
 
 repositories {
     mavenCentral()
+}
+
+javafx {
+    version = "25.0.2"
+    modules = [ 'javafx.controls' ]
 }
 
 dependencies {
@@ -26,4 +32,9 @@ application {
 
 tasks.named('test') {
     useJUnitPlatform()
+}
+
+tasks.named('run', JavaExec) {
+    notCompatibleWithConfigurationCache("JavaFX plugin accesses project state at execution time")
+    jvmArgs += ['--enable-native-access=javafx.graphics', '-Dprism.verbose=true', '-Dprism.order=mtl,es2,sw']
 }
