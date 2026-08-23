@@ -1,21 +1,22 @@
 package io.github.captivecow.pumpkinpark;
 
 import javafx.application.Application;
-import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 public class PumpkinPark extends Application {
 
     @Override
     public void start(Stage stage) {
-        Label label = new Label("Hello World!");
-        StackPane root = new StackPane(label);
-        Scene scene = new Scene(root, 800, 600);
+        GameModel gameModel = new GameModel();
+        GameController gameController = new GameController(gameModel);
+        GameView gameView = new GameView(gameController, gameModel);
+        gameView.createView();
 
         stage.setTitle("Pumpkin Park");
-        stage.setScene(scene);
+        stage.setScene(gameView.getScene());
+        stage.setResizable(false);
         stage.show();
+
+        gameController.start();
     }
 }
