@@ -5,15 +5,15 @@ import java.util.List;
 
 public class GameModel {
 
-    private final List<GameObserver> observers = new ArrayList<>();
+	private final List<GameObserver> observers = new ArrayList<>();
 
-    public void addObserver(GameObserver gameObserver){
-        observers.add(gameObserver);
-    }
+	public void addObserver(GameObserver gameObserver) {
+		observers.add(gameObserver);
+	}
 
-    public void update(){
-        for (GameObserver observer : observers) {
-            observer.render();
-        }
-    }
+	public void update() {
+		for (GameObserver observer : observers) {
+			observer.render();
+		}
+	}
 }
