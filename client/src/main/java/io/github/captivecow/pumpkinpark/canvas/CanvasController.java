@@ -30,6 +30,10 @@ public class CanvasController extends AnimationTimer {
 
 		double delta = Math.min(rawDelta, MAX_FRAME_TIME);
 
+		if (delta == MAX_FRAME_TIME) {
+			System.out.println("bigger frame");
+		}
+
 		model.update(delta);
 		view.render(model);
 	}

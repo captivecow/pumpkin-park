@@ -14,6 +14,7 @@ public class PumpkinPark extends Application {
 	public void start(Stage stage) {
 		CanvasModel canvasModel = new CanvasModel();
 		CanvasView canvasView = new CanvasView();
+		canvasView.loadImage();
 		CanvasController canvasController = new CanvasController(canvasModel, canvasView);
 
 		ScreenView screen = new ScreenView();
