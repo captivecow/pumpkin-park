@@ -18,4 +18,8 @@ public class ScreenView {
 		rootPane.getChildren().add(canvasView.getCanvas());
 		return scene;
 	}
+
+	public StackPane getRootPane() {
+		return rootPane;
+	}
 }
