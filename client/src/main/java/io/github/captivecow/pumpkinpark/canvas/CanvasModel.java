@@ -38,6 +38,19 @@ public class CanvasModel {
 			veloY = 1;
 		}
 
+		if (x >= VIRTUAL_SCREEN_WIDTH - DISPLAY_WIDTH && veloX > 0) {
+			veloX = 0;
+		}
+		if (x <= 0 && veloX < 0) {
+			veloX = 0;
+		}
+		if (y >= VIRTUAL_SCREEN_HEIGHT - DISPLAY_HEIGHT && veloY > 0) {
+			veloY = 0;
+		}
+		if (y <= 0 && veloY < 0) {
+			veloY = 0;
+		}
+
 		double length = Math.sqrt(veloX * veloX + veloY * veloY);
 		if (length > 0) {
 			veloX /= length;
