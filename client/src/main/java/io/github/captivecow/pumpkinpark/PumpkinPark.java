@@ -1,34 +1,39 @@
 package io.github.captivecow.pumpkinpark;
 
-import io.github.captivecow.pumpkinpark.canvas.CanvasController;
-import io.github.captivecow.pumpkinpark.canvas.CanvasModel;
-import io.github.captivecow.pumpkinpark.canvas.CanvasView;
-import io.github.captivecow.pumpkinpark.input.KeyController;
-import io.github.captivecow.pumpkinpark.input.KeyModel;
-import io.github.captivecow.pumpkinpark.screen.ScreenView;
+import io.github.captivecow.pumpkinpark.game.DeltaTimer;
+import io.github.captivecow.pumpkinpark.game.GameCanvas;
+import io.github.captivecow.pumpkinpark.game.GameState;
+import io.github.captivecow.pumpkinpark.input.InputHandler;
 import javafx.application.Application;
 import javafx.scene.Scene;
+import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 public class PumpkinPark extends Application {
 
+	private final Scene scene;
+	private final StackPane rootPane;
+
+	public PumpkinPark() {
+		rootPane = new StackPane();
+		scene = new Scene(rootPane);
+	}
+
 	@Override
 	public void start(Stage stage) {
-		KeyModel keyModel = new KeyModel();
-		KeyController keyController = new KeyController(keyModel);
-		CanvasModel canvasModel = new CanvasModel(keyModel);
-		CanvasView canvasView = new CanvasView();
-		canvasView.loadImage();
-		CanvasController canvasController = new CanvasController(canvasModel, canvasView);
+		GameCanvas gameCanvas = new GameCanvas();
+		gameCanvas.loadImage();
+		rootPane.getChildren().add(gameCanvas.getCanvas());
+		GameState gameState = new GameState();
+		InputHandler inputHandler = new InputHandler(gameState.getPlayer());
+		inputHandler.registerScene(scene);
+		DeltaTimer deltaTimer = new DeltaTimer(gameState, gameCanvas, inputHandler);
 
-		ScreenView screen = new ScreenView();
-		Scene scene = screen.createAndReturnScene(canvasView);
-		keyController.registerScene(scene);
 		stage.setTitle("Pumpkin Park");
 		stage.setScene(scene);
 		stage.setResizable(false);
 		stage.show();
 
-		canvasController.start();
+		deltaTimer.start();
 	}
 }

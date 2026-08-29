@@ -1,4 +1,4 @@
-package io.github.captivecow.pumpkinpark.canvas;
+package io.github.captivecow.pumpkinpark.game;
 
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -6,14 +6,14 @@ import javafx.scene.image.Image;
 
 import java.util.Objects;
 
-public class CanvasView {
+public class GameCanvas {
 
-	private final double CANVAS_SCALE = 6.0;
+	private final int CANVAS_SCALE = 6;
 	private final Canvas canvas;
 	private final GraphicsContext gc;
 	private Image sprite;
 
-	public CanvasView() {
+	public GameCanvas() {
 		canvas = new Canvas(800, 600);
 		gc = canvas.getGraphicsContext2D();
 		gc.setImageSmoothing(false);
@@ -23,15 +23,15 @@ public class CanvasView {
 		sprite = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/player.png")));
 	}
 
-	public Canvas getCanvas() {
-		return canvas;
-	}
-
-	public void render(CanvasModel model) {
+	public void render(GameState gameState) {
 		gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
 		gc.save();
 		gc.scale(CANVAS_SCALE, CANVAS_SCALE);
-		gc.drawImage(sprite, model.getX(), model.getY(), 16, 24);
+		gameState.getPlayer().render(gc, sprite);
 		gc.restore();
+	}
+
+	public Canvas getCanvas() {
+		return canvas;
 	}
 }
