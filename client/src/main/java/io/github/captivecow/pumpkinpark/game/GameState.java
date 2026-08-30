@@ -1,6 +1,7 @@
 package io.github.captivecow.pumpkinpark.game;
 
 import io.github.captivecow.pumpkinpark.entity.Player;
+import io.github.captivecow.pumpkinpark.tiled.TiledMap;
 
 public class GameState {
 

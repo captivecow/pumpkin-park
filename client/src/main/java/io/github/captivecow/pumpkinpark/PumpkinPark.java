@@ -22,7 +22,7 @@ public class PumpkinPark extends Application {
 	@Override
 	public void start(Stage stage) {
 		GameCanvas gameCanvas = new GameCanvas();
-		gameCanvas.loadImage();
+		gameCanvas.loadAssets();
 		rootPane.getChildren().add(gameCanvas.getCanvas());
 		GameState gameState = new GameState();
 		InputHandler inputHandler = new InputHandler(gameState.getPlayer());
